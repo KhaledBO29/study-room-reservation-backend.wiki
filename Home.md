@@ -18,27 +18,115 @@ Buenas prácticas de software
 ✔️ 2. Requerimientos del Sistema
 2.1 Requerimientos Funcionales (RF)
 
-RF01 – Gestionar salas (crear, editar, desactivar).
+## RF01 – Gestionar salas
 
-RF02 – Gestionar usuarios (registro, login, roles).
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RF01 |
+| **Nombre** | Gestionar salas (crear, editar y desactivar) |
+| **Descripción** | El sistema debe permitir al administrador crear nuevas salas, editar información existente y desactivar salas que no estén disponibles temporalmente. |
+| **Criterios de aceptación** | 1. Crear salas con datos como nombre, capacidad y recursos.<br>2. Editar información de salas existentes.<br>3. Desactivar salas sin eliminarlas del sistema.<br>4. Notificar cuando una sala está fuera de servicio. |
 
-RF03 – Consultar disponibilidad de salas.
 
-RF04 – Realizar reservas por franjas horarias.
+## RF02 – Gestionar usuarios
 
-RF05 – Cancelar o modificar reservas.
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RF02 |
+| **Nombre** | Gestionar usuarios (registro, login, roles) |
+| **Descripción** | El sistema debe permitir registrar usuarios, gestionar el inicio de sesión y asignar roles como estudiante, administrador o bibliotecario. |
+| **Criterios de aceptación** | 1. Registro de usuarios con validación de datos.<br>2. Inicio de sesión con credenciales institucionales.<br>3. Asignación de roles y permisos.<br>4. Recuperación de contraseña. |
 
-RF06 – Enviar recordatorios (email/SMS/WhatsApp).
 
-RF07 – Realizar check-in y marcar no-show automático.
+## RF03 – Consultar disponibilidad de salas
 
-RF08 – Bloquear usuarios con sanciones.
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RF03 |
+| **Nombre** | Consultar disponibilidad de salas |
+| **Descripción** | Los usuarios deben poder visualizar la disponibilidad de salas por fecha, hora y capacidad. |
+| **Criterios de aceptación** | 1. Mostrar estados “Disponible/Ocupado”.<br>2. Permitir filtrar por sala, fecha, capacidad o recursos.<br>3. Actualización en tiempo real. |
 
-RF09 – Generar reportes de uso y ocupación.
 
-RF10 – Administrar políticas del sistema.
+## RF04 – Realizar reservas por franjas horarias
 
-RF11 – Registrar auditoría de cambios.
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RF04 |
+| **Nombre** | Realizar reservas de salas |
+| **Descripción** | El sistema debe permitir a los estudiantes reservar salas en rangos de tiempo disponibles. |
+| **Criterios de aceptación** | 1. Selección de sala, fecha y franja.<br>2. Validación de disponibilidad.<br>3. Registro automático de la reserva.<br>4. Envío de confirmación. |
+
+
+## RF05 – Cancelar o modificar reservas
+
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RF05 |
+| **Nombre** | Cancelar o modificar reservas |
+| **Descripción** | El usuario debe poder cancelar o modificar sus reservas activas según las políticas establecidas. |
+| **Criterios de aceptación** | 1. Cancelación disponible dentro del tiempo permitido.<br>2. Modificación solo si hay horario alterno disponible.<br>3. Notificación automática de cambios. |
+
+
+## RF06 – Enviar recordatorios
+
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RF06 |
+| **Nombre** | Envío de recordatorios (email/SMS/WhatsApp) |
+| **Descripción** | El sistema debe enviar recordatorios automáticos antes de la hora de la reserva. |
+| **Criterios de aceptación** | 1. Recordatorios configurables (24h, 1h antes).<br>2. Envío por email, SMS o WhatsApp.<br>3. Registro de mensaje enviado. |
+
+
+## RF07 – Realizar check-in y marcar no-show
+
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RF07 |
+| **Nombre** | Check-in y detección de no-show |
+| **Descripción** | El sistema debe permitir a los estudiantes realizar check-in y marcar automáticamente como no-show si no se presentan. |
+| **Criterios de aceptación** | 1. Check-in disponible desde 10 minutos antes.<br>2. Marcar no-show automáticamente después del tiempo límite.<br>3. Registrar incidencias. |
+
+
+## RF08 – Bloquear usuarios con sanciones
+
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RF08 |
+| **Nombre** | Bloquear usuarios sancionados |
+| **Descripción** | El sistema debe bloquear temporalmente a usuarios que acumulen no-shows o infrinjan políticas. |
+| **Criterios de aceptación** | 1. Bloqueo automático por reglas del sistema.<br>2. Notificación al usuario sancionado.<br>3. Desbloqueo por administrador. |
+
+
+## RF09 – Generar reportes
+
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RF09 |
+| **Nombre** | Generar reportes de uso y ocupación |
+| **Descripción** | El sistema debe generar reportes de uso de salas, ocupación por fecha y estadísticas por usuario. |
+| **Criterios de aceptación** | 1. Reportes en PDF/Excel.<br>2. Gráficas de uso por semana/mes.<br>3. Descarga y exportación. |
+
+
+## RF10 – Administrar políticas del sistema
+
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RF10 |
+| **Nombre** | Administrar políticas del sistema |
+| **Descripción** | Los administradores deben configurar reglas como duración máxima de reserva, límites diarios o sanciones. |
+| **Criterios de aceptación** | 1. Modificación de políticas en panel administrativo.<br>2. Aplicación inmediata.<br>3. Registro de cambios. |
+
+
+## RF11 – Registrar auditoría de cambios
+
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RF11 |
+| **Nombre** | Registro de auditorías |
+| **Descripción** | El sistema debe almacenar un historial de acciones críticas realizadas por los usuarios administrativos. |
+| **Criterios de aceptación** | 1. Registrar creación, edición y eliminación de datos.<br>2. Guardar usuario, fecha y acción realizada.<br>3. Permitir consulta del log de auditoría. |
+
 
 2.2 Requerimientos No Funcionales (RNF)
 
