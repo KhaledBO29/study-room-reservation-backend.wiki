@@ -329,15 +329,16 @@ Esta sección responde a las preguntas clave que dieron origen a los requerimien
 
 ## 5. Mapa de Historias de Usuario (USM)
 
-Estudiante
-├── Autenticación
-│ └── HU01 Iniciar sesión
-├── Consultar disponibilidad
-│ └── HU02 Ver disponibilidad
-├── Reservar
-│ └── HU03 Reservar sala
-└── Gestionar reservas
-└── HU04 Cancelar reserva
+El mapa de historias de usuario organiza las funcionalidades principales desde la perspectiva del **estudiante** y agrupa las HU existentes.
+
+### 5.1 Vista general
+
+| Actividad principal        | Épica / Subtarea             | Historias de Usuario asociadas |
+|---------------------------|------------------------------|---------------------------------|
+| Acceder al sistema        | Autenticación                | HU01 – Iniciar sesión           |
+| Explorar opciones         | Consultar disponibilidad     | HU02 – Ver disponibilidad de salas |
+| Reservar una sala         | Gestión de reservas          | HU03 – Reservar una sala        |
+| Gestionar mis reservas    | Cancelación / modificación   | HU04 – Cancelar una reserva     |
 
 
 ---
