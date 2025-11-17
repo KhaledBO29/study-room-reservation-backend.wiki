@@ -1,8 +1,8 @@
-## 5. Modelo de Dominio
+## 4. Modelo de Dominio
 
 El modelo de dominio describe las principales entidades del sistema y las relaciones entre ellas. A continuación, se presentan las entidades clave de la **Plataforma de Reserva y Control de Salas de Estudio (SRSE)**.
 
-### 5.1 Entidades principales
+### 4.1 Entidades principales
 
 - **Usuario**
   - Representa a cualquier persona registrada en el sistema.
