@@ -1,6 +1,6 @@
-## 4. Historias de Usuario
+## 3. Historias de Usuario
 
-### 4.1 Historias de Usuario Detalladas
+### 3.1 Historias de Usuario Detalladas
 
 #### HU01 – Iniciar sesión
 
