@@ -45,7 +45,7 @@ Centralizar y digitalizar el proceso de **reserva, gestión y control de salas d
 ## Autor
 
 **Nombre:** Khaled Santiago Benavides Obando  
-**Email:** *[tu correo institucional aquí]*  
+**Email:** *[khaled.benavides@campusucc.edu.co]*  
 
 ---
 
