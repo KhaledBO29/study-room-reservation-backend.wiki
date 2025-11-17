@@ -45,12 +45,13 @@ Centralizar y digitalizar el proceso de **reserva, gestión y control de salas d
 ## Autor
 
 **Nombre:** Khaled Santiago Benavides Obando  
-**Email:** *[khaled.benavides@campusucc.edu.co]*  
+**Email:** *[khaled.benavides@campusucc.edu.co]*
+**ID:** *885768**  
 
 ---
 
 ## Información del Curso
 
-- **Materia:** Ingeniería de Requisitos  
-- **Proyecto:** Sistema de reserva y control de salas de estudio  
-- **Institución:** Universidad Cooperativa de Colombia
+- **Materia:** Diseño de Software.
+- **Proyecto:** Sistema de reserva y control de salas de estudio.
+- **Institución:** Universidad Cooperativa de Colombia - Campus Pasto.
