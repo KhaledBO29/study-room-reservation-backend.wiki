@@ -130,21 +130,81 @@ Buenas prácticas de software
 
 2.2 Requerimientos No Funcionales (RNF)
 
-RNF01 – p95 < 800 ms en operaciones críticas.
+## RNF01 – Rendimiento en operaciones críticas
 
-RNF02 – Disponibilidad 99.5% anual.
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RNF01 |
+| **Nombre** | p95 < 800 ms en operaciones críticas |
+| **Descripción** | El sistema debe responder en menos de 800 ms (percentil 95) para las operaciones críticas como inicio de sesión, consulta de disponibilidad, creación, modificación y cancelación de reservas, así como check-in. |
+| **Criterios de aceptación** | 1. En pruebas de carga, el p95 de tiempo de respuesta para operaciones críticas es < 800 ms.<br>2. Las pruebas se realizan con una carga equivalente al escenario objetivo de uso.<br>3. No se presentan tiempos de respuesta > 2 s de forma sostenida en operaciones críticas. |
 
-RNF03 – Sistema escalable hasta 10,000 reservas/mes.
 
-RNF04 – Cifrado de datos y control de acceso por roles.
+## RNF02 – Disponibilidad del sistema
 
-RNF05 – Monitoreo con métricas y trazas distribuidas.
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RNF02 |
+| **Nombre** | Disponibilidad 99.5% anual |
+| **Descripción** | La plataforma debe estar disponible al menos el 99.5% del tiempo durante el año, excluyendo ventanas de mantenimiento planificadas. |
+| **Criterios de aceptación** | 1. El tiempo de inactividad no planificado no debe superar el 0.5% anual.<br>2. Se debe registrar y monitorear el uptime del sistema.<br>3. Las ventanas de mantenimiento deben ser notificadas previamente a los usuarios. |
 
-RNF06 – Despliegue en contenedores.
+## RNF03 – Escalabilidad
 
-RNF07 – Interfaz accesible y responsiva.
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RNF03 |
+| **Nombre** | Sistema escalable hasta 10,000 reservas/mes |
+| **Descripción** | La solución debe soportar como mínimo 10,000 reservas mensuales sin degradación significativa del rendimiento. |
+| **Criterios de aceptación** | 1. En pruebas de carga con volumen de 10,000 reservas/mes simuladas, los tiempos de respuesta se mantienen dentro de RNF01.<br>2. La arquitectura permite agregar recursos (horizontal o verticalmente) sin cambios drásticos en el código.<br>3. La base de datos soporta el volumen de datos sin errores ni bloqueos. |
 
-RNF08 – Cumplimiento de buenas prácticas de datos.
+## RNF04 – Seguridad
+
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RNF04 |
+| **Nombre** | Cifrado de datos y control de acceso por roles |
+| **Descripción** | El sistema debe proteger la información mediante cifrado y un esquema de control de acceso basado en roles. |
+| **Criterios de aceptación** | 1. Todo el tráfico entre cliente y servidor viaja sobre HTTPS/TLS.<br>2. Las contraseñas se almacenan cifradas/hasheadas siguiendo buenas prácticas.<br>3. El acceso a funcionalidades está restringido según roles (estudiante, administrador, bibliotecario).<br>4. El acceso a datos sensibles se registra en auditoría. |
+
+## RNF05 – Observabilidad y monitoreo
+
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RNF05 |
+| **Nombre** | Monitoreo con métricas y trazas distribuidas |
+| **Descripción** | La plataforma debe exponer métricas y trazas que permitan monitorear el estado del sistema y diagnosticar problemas. |
+| **Criterios de aceptación** | 1. El sistema expone métricas de rendimiento, errores y uso (ej. a Prometheus u otra herramienta).<br>2. Existen logs estructurados para las operaciones clave.<br>3. Las peticiones pueden rastrearse end-to-end mediante IDs de correlación o trazas distribuidas. |
+
+## RNF06 – Despliegue
+
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RNF06 |
+| **Nombre** | Despliegue en contenedores |
+| **Descripción** | La aplicación debe empaquetarse y desplegarse en contenedores para facilitar portabilidad y replicación. |
+| **Criterios de aceptación** | 1. La aplicación se ejecuta correctamente dentro de un contenedor (por ejemplo, Docker).<br>2. La configuración del entorno (credenciales, URLs) se maneja mediante variables de entorno.<br>3. El despliegue en diferentes entornos (desarrollo, pruebas, producción) utiliza las mismas imágenes de contenedor. |
+
+
+## RNF07 – Accesibilidad y responsividad
+
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RNF07 |
+| **Nombre** | Interfaz accesible y responsiva |
+| **Descripción** | La interfaz de usuario debe ser accesible y adaptarse correctamente a diferentes tamaños de pantalla (móvil, tablet, escritorio). |
+| **Criterios de aceptación** | 1. La interfaz se visualiza correctamente en resoluciones de móvil, tablet y escritorio.<br>2. Se cumplen lineamientos básicos de accesibilidad (uso de etiquetas, texto alternativo, contraste adecuado).<br>3. El sistema es usable mediante teclado para las acciones principales. |
+
+
+## RNF08 – Buenas prácticas de datos
+
+| **Campo** | **Detalle** |
+|-----------|-------------|
+| **Identificador** | RNF08 |
+| **Nombre** | Cumplimiento de buenas prácticas de datos |
+| **Descripción** | El sistema debe gestionar los datos respetando buenas prácticas de privacidad, integridad y conservación. |
+| **Criterios de aceptación** | 1. Se define política de retención y eliminación de datos de reservas y usuarios.<br>2. Los respaldos de base de datos se realizan de forma periódica y verificada.<br>3. Los datos utilizados para analítica o reportes masivos se anonimizan cuando corresponda. |
+
 
 👤 3. Historias de Usuario
 
