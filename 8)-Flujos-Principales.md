@@ -1,10 +1,10 @@
-## 7. Flujos Principales
+## 8. Flujos Principales
 
 Los siguientes flujos describen, a alto nivel, las operaciones centrales del sistema desde la perspectiva de los distintos actores (estudiantes y administradores) y su interacción con la plataforma.
 
 ---
 
-### 7.1 Flujo de Reserva de Sala
+### 8.1 Flujo de Reserva de Sala
 
 Este flujo describe el proceso estándar mediante el cual un **estudiante** realiza la reserva de una sala de estudio.
 
@@ -22,7 +22,7 @@ Este flujo describe el proceso estándar mediante el cual un **estudiante** real
 
 ---
 
-### 7.2 Flujo de Gestión de Salas
+### 8.2 Flujo de Gestión de Salas
 
 Este flujo describe cómo un **administrador** o **personal de biblioteca** administra la información de las salas de estudio.
 
@@ -41,7 +41,7 @@ Este flujo describe cómo un **administrador** o **personal de biblioteca** admi
 
 ---
 
-### 7.3 Flujo de No-show y Gestión de Sanciones
+### 8.3 Flujo de No-show y Gestión de Sanciones
 
 Este flujo describe cómo el sistema gestiona las inasistencias (**no-show**) y la aplicación de sanciones a los estudiantes.
 
