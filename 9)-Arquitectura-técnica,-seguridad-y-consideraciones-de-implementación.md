@@ -1,4 +1,6 @@
-## 7. Seguridad
+## Arquitectura técnica, seguridad y consideraciones de implementación
+
+## 9.1 Seguridad
 
 El sistema está diseñado con **protocolos de seguridad** para proteger la información y garantizar el acceso controlado:
 
@@ -22,7 +24,7 @@ El sistema está diseñado con **protocolos de seguridad** para proteger la info
 
 ---
 
-## 8. Backend
+## 9.2 Backend
 
 En el backend se utilizan **tecnologías y prácticas** que aseguran un rendimiento eficiente y la facilidad de mantenimiento del sistema:
 
@@ -43,7 +45,7 @@ En el backend se utilizan **tecnologías y prácticas** que aseguran un rendimie
 
 ---
 
-## 9. Frontend
+## 9.3 Frontend
 
 El frontend está diseñado para ofrecer una **experiencia de usuario intuitiva** y eficiente en todos los dispositivos:
 
