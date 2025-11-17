@@ -106,44 +106,32 @@ Esta sección responde a las preguntas clave que dieron origen a los requerimien
 
 ### 3.1 Requerimientos Funcionales (RF)
 
-#### RF01 – Gestionar salas
-*(crear, editar y desactivar)*  
-| Campo | Detalle |
-|-------|---------|
-| **Identificador** | RF01 |
-| **Descripción** | Administración de salas por parte del personal autorizado. |
-| **Criterios de aceptación** | 1. Crear salas.<br>2. Editar información.<br>3. Desactivar temporalmente.<br>4. Mostrar estado de sala. |
+> ## 3.2 Requerimientos No Funcionales (RNF)
+> 
+> **RNF01 – Rendimiento (p95 < 800 ms)**  
+> Las operaciones críticas (login, consulta de disponibilidad, reservar, cancelar, check-in) deben responder en menos de 800 ms (p95).
+> 
+> **RNF02 – Disponibilidad 99.5% anual**  
+> La plataforma debe estar disponible al menos el 99.5% del tiempo, excluyendo mantenimientos planificados.
+> 
+> **RNF03 – Escalabilidad hasta 10,000 reservas/mes**  
+> Soportar como mínimo 10,000 reservas mensuales sin degradación significativa.
+> 
+> **RNF04 – Seguridad y control de acceso**  
+> Uso de HTTPS, contraseñas cifradas y control de acceso basado en roles.
+> 
+> **RNF05 – Observabilidad y monitoreo**  
+> Exponer métricas, logs y trazas para monitoreo y diagnóstico.
+> 
+> **RNF06 – Despliegue en contenedores**  
+> La aplicación debe ejecutarse en contenedores (ej. Docker) y usar variables de entorno.
+> 
+> **RNF07 – Interfaz accesible y responsiva**  
+> La UI debe adaptarse a móvil, tablet y escritorio, siguiendo lineamientos básicos de accesibilidad.
+> 
+> **RNF08 – Buenas prácticas de datos**  
+> Políticas de retención, respaldos periódicos y anonimización cuando aplique.
 
----
-
-#### RF02 – Gestionar usuarios
-| Campo | Detalle |
-|-------|---------|
-| **Identificador** | RF02 |
-| **Descripción** | Registro, inicio de sesión, roles. |
-| **Criterios de aceptación** | 1. Registro.<br>2. Login.<br>3. Roles.<br>4. Recuperar contraseña. |
-
----
-
-#### RF03 – Consultar disponibilidad de salas
-
-| Campo | Detalle |
-|-------|---------|
-| **Descripción** | Mostrar disponibilidad por día, hora y sala. |
-| **Criterios** | Actualización en tiempo real, filtros, estados visuales. |
-
----
-
-#### RF04 – Realizar reservas  
-#### RF05 – Cancelar / modificar  
-#### RF06 – Recordatorios  
-#### RF07 – Check-in / No-show  
-#### RF08 – Sanciones  
-#### RF09 – Reportes  
-#### RF10 – Políticas del sistema  
-#### RF11 – Auditoría  
-
-*(Todos ya listos en tu versión final, mantener igual.)*
 
 ---
 
@@ -178,6 +166,93 @@ Cada una incluye criterios de aceptación en tablas.
 ---
 
 ## 5. Mapa de Historias de Usuario (USM)
+
+Estudiante
+├── Autenticación
+│ └── HU01 Iniciar sesión
+├── Consultar disponibilidad
+│ └── HU02 Ver disponibilidad
+├── Reservar
+│ └── HU03 Reservar sala
+└── Gestionar reservas
+└── HU04 Cancelar reserva
+
+
+---
+
+## 6. Escenarios de Calidad
+
+*(Mantener los que ya tienes: rendimiento, seguridad, usabilidad, disponibilidad.)*
+
+---
+
+## 7. Arquitectura del Sistema
+
+### 7.1 Modelo de Arquitectura de 3 Capas
+
+- **Presentación:** React, Vite  
+- **Lógica / Servicios:** Spring Boot  
+- **Datos:** MongoDB  
+
+### 7.2 Vistas de Arquitectura
+
+- **Vista funcional:** Diagrama de componentes  
+- **Vista de contexto:** Diagrama de contexto  
+- **Vista conceptual:** Diagrama de clases  
+- **Vista de desarrollo:** Estructura del backend  
+- **Vista de despliegue:** Docker + servidor + BD  
+
+---
+
+## 8. Diagramas del Sistema
+
+### 8.1 Diagrama de Clases
+
+![Diagrama de Clases Diseño de Software](https://github.com/user-attachments/assets/ac1b5fe6-71e3-4b34-84e3-5a3ff65c135c)
+
+
+### 8.2 Diagrama de Componentes
+
+![Diagrama de componetes Diseño de Software](https://github.com/user-attachments/assets/f8efb0ed-f869-4294-8320-b1e4727f0634)
+
+
+### 8.3 Diagrama de Contexto
+
+![Context Diagram Template](https://github.com/user-attachments/assets/91ea9fda-d05d-4e8a-850c-676034e76470)
+
+
+### 8.4 Diagrama de Despliegue (Mermaid)
+
+```mermaid
+graph TB
+  subgraph Usuario
+    U[Estudiante/Admin/Bibliotecario]
+  end
+
+  subgraph Frontend
+    FE[React+TS (Vite) <br/> Nginx/Static Hosting]
+  end
+
+  subgraph Backend
+    API[Spring Boot 3<br/>REST API /api/**]
+    NTFY[Servicio de Notificaciones]
+  end
+
+  subgraph Datos
+    DB[(MongoDB)]
+    LOGS[(Logs/Métricas)]
+  end
+
+  U --> FE --> API
+  API --> DB
+  API --> NTFY
+  API --> LOGS
+
+
+9. Conclusiones
+
+El sistema cumple con las necesidades de la biblioteca universitaria al ofrecer una plataforma robusta, escalable y orientada al usuario final, con soporte para reservas, disponibilidad, notificaciones, sanciones y administración completa.
+
 
 
 
