@@ -1,6 +1,19 @@
-Diagrama de Contexto
+graph LR
+  Browser[Usuario (Navegador)]
+  Admin[Administrador]
+  Frontend[Frontend estático (HTML/CSS/JS)]
+  Backend[API REST - Spring Boot (StudyRoomApplication)]
+  AuthService[AuthController]
+  RoomService[RoomController]
+  ReservationService[ReservationController]
+  DB[(Base de datos: H2 / PostgreSQL / MySQL)]
 
-Referencia del Diagrama de Contexto
-
-![Context Diagram Template](https://github.com/user-attachments/assets/15238f8f-bab3-4a47-9774-1edb89d5cfbb)
-Descripción: El diagrama de contexto muestra los actores del sistema (estudiantes, administradores, bibliotecarios) y cómo interactúan con el Sistema de Reserva de Salas. Además, muestra las principales interacciones del sistema, como las consultas de disponibilidad, las reservas, las cancelaciones y los recordatorios.
+  Browser -->|HTTP GET/POST /login, /rooms, /reservations| Frontend
+  Frontend -->|AJAX /fetch /POST| Backend
+  Backend -->|CRUD /auth| AuthService
+  Backend -->|CRUD /rooms| RoomService
+  Backend -->|CRUD /reservations| ReservationService
+  AuthService --> DB
+  RoomService --> DB
+  ReservationService --> DB
+  Admin -->|UI Admin /dashboard| Frontend
